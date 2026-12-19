@@ -1,0 +1,30 @@
+name: Build Forest Demo
+on: [workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Pobieranie kodu
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Instalacja Vulkan SDK
+        uses: humbletim/setup-vulkan-sdk@v1.4.0
+        with:
+          vulkan-version: 1.4.350.0
+
+      - name: Konfiguracja CMake
+        run: cmake -S . -B _build
+
+      - name: Kompilacja
+        run: cmake --build _build --config RelWithDebInfo --parallel
+
+      - name: Pakowanie gotowego programu
+        uses: actions/upload-artifact@v4
+        with:
+          name: RTX-Forest-Demo-Binaries
+          path: |
+            _bin/RelWithDebInfo/**
+            _build/RelWithDebInfo/**
