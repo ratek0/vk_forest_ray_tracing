@@ -11,9 +11,9 @@ jobs:
           submodules: recursive
 
       - name: Instalacja Vulkan SDK
-        uses: humbletim/setup-vulkan-sdk@v1.4.0
+        uses: humbletim/install-vulkan-sdk@v1.2
         with:
-          vulkan-version: 1.4.350.0
+          version: latest
 
       - name: Konfiguracja CMake
         run: cmake -S . -B _build
