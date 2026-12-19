@@ -11,9 +11,12 @@ jobs:
           submodules: recursive
 
       - name: Instalacja Vulkan SDK
-        uses: humbletim/install-vulkan-sdk@v1.2
-        with:
-          version: latest
+        shell: powershell
+        run: |
+          Invoke-WebRequest -Uri "https://lunarg.com" -OutFile "vulkan-sdk.exe"
+          Start-Process -FilePath ".\vulkan-sdk.exe" -ArgumentList "--root", "C:\VulkanSDK", "--accept-licenses", "--default-answer", "--confirm-command", "install" -Wait
+          echo "VULKAN_SDK=C:\VulkanSDK" >> $env:GITHUB_ENV
+          echo "C:\VulkanSDK\Bin" >> $env:GITHUB_PATH
 
       - name: Konfiguracja CMake
         run: cmake -S . -B _build
